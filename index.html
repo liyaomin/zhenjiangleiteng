@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>镇江雷腾网络科技有限公司 - 智慧能源解决方案提供商</title>
+    <meta name="description" content="镇江雷腾网络科技有限公司致力于新能源推广、充电桩运营及绿色能源解决方案，为您提供专业的网络科技服务。">
+    <style>
+        :root {
+            --primary-color: #0056b3; /* 科技蓝 */
+            --secondary-color: #00c6ff; /* 活力青 */
+            --dark-bg: #111827;
+            --light-bg: #f3f4f6;
+            --text-main: #1f2937;
+            --text-light: #6b7280;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* Header - Dark Theme */
+        header {
+            background: var(--dark-bg);
+            color: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo span { color: var(--secondary-color); }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.8);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--white);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section - Slanted Design */
+        .hero {
+            margin-top: 70px;
+            height: 700px;
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.9), rgba(0, 198, 255, 0.8)), url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            margin-bottom: 50px;
+        }
+
+        .hero-content {
+            color: var(--white);
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-subtitle {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+
+        /* Common Section Styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section - Modern Layout */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .feature-list {
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .feature-item span {
+            color: var(--secondary-color);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Services - Cards */
+        .services {
+            background-color: var(--light-bg);
+            position: relative;
+        }
+        
+        /* Decorative background shape */
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0,198,255,0.1) 0%, rgba(255,255,255,0) 70%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-box {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            border: 1px solid #eee;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 86, 179, 0.1);
+            border-color: transparent;
+        }
+
+        .service-box::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-box:hover::after {
+            transform: scaleX(1);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 86, 179, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            transition: 0.3s;
+        }
+
+        .service-box:hover .icon-box {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .service-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-box p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* News Section */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .news-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .news-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .news-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .news-card:hover .news-img img {
+            transform: scale(1.1);
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-date {
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .news-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .news-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .read-more:hover { text-decoration: underline; }
+
+        /* Contact Section - Dark */
+        .contact-section {
+            background: var(--dark-bg);
+            color: var(--white);
+            position: relative;
+        }
+
+        .contact-section .section-header h2 { color: var(--white); }
+        .contact-section .section-header p { color: rgba(255,255,255,0.6); }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-details {
+            flex: 1;
+            padding: 60px;
+            min-width: 300px;
+        }
+
+        .contact-map-box {
+            flex: 1;
+            min-width: 300px;
+            background: #222;
+        }
+        
+        .contact-map-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .contact-item {
+            display: flex;
+            margin-bottom: 30px;
+        }
+
+        .c-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .c-text h5 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+
+        .c-text p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Footer */
+        footer {
+            background: #0b0f19;
+            color: #9ca3af;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @media (max-width: 768px) {
+            .hero { clip-path: none; height: auto; padding: 100px 0 60px; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .about-container { flex-direction: column; }
+            .nav-links { display: none; }
+            .contact-details { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <img src="https://placehold.co/40x40/00c6ff/ffffff?text=L&font=roboto" alt="Logo" style="height: 35px; margin-right: 10px; border-radius: 5px;">
+                镇江雷腾<span></span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">首页</a></li>
+                    <li><a href="#about">关于我们</a></li>
+                    <li><a href="#services">解决方案</a></li>
+                    <li><a href="#news">新闻动态</a></li>
+                    <li><a href="#contact">联系我们</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="hero-subtitle">新能源 · 新科技 · 新未来</div>
+            <h1>构建绿色能源<br>数字化新生态</h1>
+            <p>镇江雷腾网络科技有限公司，以技术驱动能源变革，为您提供一站式新能源推广与智能运营解决方案。</p>
+            <div class="btn-group">
+                <a href="#services" class="btn btn-primary">探索服务</a>
+                <a href="#contact" class="btn btn-outline">联系我们</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="团队协作">
+                </div>
+                <div class="about-content">
+                    <div class="section-header" style="text-align: left; margin-bottom: 30px;">
+                        <h2>关于镇江雷腾</h2>
+                        <p style="margin: 0;">Zhenjiang Leiteng Network Technology Co., Ltd.</p>
+                    </div>
+                    <p>镇江雷腾网络科技有限公司坐落于历史文化名城——江苏镇江，办公地址位于京口区禹山北路303号8号楼2楼。作为一家前瞻性的科技企业，我们深耕新能源赛道，将互联网技术与实体能源产业深度融合。</p>
+                    <br>
+                    <p>我们拥有一支充满激情与创造力的专业团队，专注于为充电桩运营商、光伏企业及新能源设备商提供精准的市场推广策略与高效的数字化管理工具。我们的使命是通过科技手段，加速绿色能源的普及与应用。</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item"><span>✓</span> 专业的行业洞察与数据分析</div>
+                        <div class="feature-item"><span>✓</span> 全渠道网络营销推广体系</div>
+                        <div class="feature-item"><span>✓</span> 定制化软件开发与技术支持</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>核心解决方案</h2>
+                <p>我们提供全方位的技术与运营服务，助力企业降本增效</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-box">
+                    <div class="icon-box">🚀</div>
+                    <h3>精准营销推广</h3>
+                    <p>利用大数据画像，为新能源产品精准锁定目标客户，通过搜索引擎优化(SEO)、社交媒体矩阵进行全网品牌曝光。</p>
+                </div>
+                <div class="service-box">
+                    <div class="icon-box">⚡</div>
+                    <h3>充电桩智慧运营</h3>
+                    <p>提供SaaS管理平台接入服务，实现充电桩远程监控、故障预警、订单管理及用户行为分析，提升运营效率。</p>
+                </div>
+                <div class="service-box">
+                    <div class="icon-box">💻</div>
+                    <h3>企业数字化转型</h3>
+                    <p>为能源企业量身定制官方网站、微信小程序及内部管理系统，构建私域流量池，实现业务流程数字化。</p>
+                </div>
+                <div class="service-box">
+                    <div class="icon-box">📈</div>
+                    <h3>行业咨询服务</h3>
+                    <p>基于丰富的行业经验，提供新能源市场准入咨询、项目可行性研究报告及政策解读服务。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section (New Added) -->
+    <section id="news">
+        <div class="container">
+            <div class="section-header">
+                <h2>新闻动态</h2>
+                <p>关注行业前沿资讯，了解雷腾最新动态</p>
+            </div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-img">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="新闻图片">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">2023-10-25</span>
+                        <h4>镇江雷腾助力本地充电桩企业完成数字化升级</h4>
+                        <p>近日，我司成功为镇江某大型充电站提供全套运营管理系统，助力其日均订单量提升30%...</p>
+                        <a href="#" class="read-more">阅读全文 &rarr;</a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img">
+                        <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="新闻图片">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">2023-10-18</span>
+                        <h4>新能源汽车下乡政策解读与市场机遇分析</h4>
+                        <p>随着国家政策的深入推进，三四线城市及农村地区的新能源基础设施建设迎来爆发期...</p>
+                        <a href="#" class="read-more">阅读全文 &rarr;</a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="新闻图片">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">2023-09-30</span>
+                        <h4>镇江雷腾荣获“年度优秀科技服务商”称号</h4>
+                        <p>在刚刚结束的区域科技创新大会上，镇江雷腾凭借在新能源领域的突出贡献获得表彰...</p>
+                        <a href="#" class="read-more">阅读全文 &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>联系我们</h2>
+                <p>期待与您携手共创绿色未来</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="c-icon">📍</div>
+                        <div class="c-text">
+                            <h5>公司地址</h5>
+                            <p>镇江市京口区禹山北路303号8号楼2楼</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="c-icon">📧</div>
+                        <div class="c-text">
+                            <h5>电子邮箱</h5>
+                            <p>dev@zhenjiangleiteng.shop</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="c-icon">📞</div>
+                        <div class="c-text">
+                            <h5>联系电话</h5>
+                            <p>19920327812</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 40px;">
+                        <p style="color: rgba(255,255,255,0.5); font-size: 0.9rem;">工作时间：周一至周五 9:00 - 18:00</p>
+                    </div>
+                </div>
+                <div class="contact-map-box">
+                    <!-- 模拟地图 -->
+                    <img src="https://placehold.co/600x600/1f2937/666666?text=Map+Location&font=roboto" alt="地图">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 镇江雷腾网络科技有限公司 版权所有 | 苏ICP备XXXXXXXX号</p>
+        </div>
+    </footer>
+
+</body>
+</html>
